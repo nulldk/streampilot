@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "streampilot"
+version = "0.1.0"
+description = "Local MCP server for Stremio, Nuvio, and Trakt accounts"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "cryptography>=44,<52",
+    "httpx>=0.28,<1",
+    "mcp>=2.3,<3",
+    "pydantic>=2.11,<3",
+    "PyYAML>=6,<7",
+]
+
+[project.scripts]
+streampilot = "streampilot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+streampilot = ["skills/*/SKILL.md", "skills/*/references/*.md"]
